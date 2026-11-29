@@ -49,15 +49,17 @@ if (gallery) {
 
   function showMedia(choice) {
     const panel = gallery.querySelector("#" + choice.getAttribute("aria-controls"));
+    const image = panel.querySelector("img");
     if (activePanel !== panel) activePanel.querySelector("video")?.pause();
     for (const item of panels) item.hidden = item !== panel;
+    if (image?.loading === "lazy") image.loading = "eager";
     for (const item of choices) item.setAttribute("aria-pressed", String(item === choice));
     const group = groups.find(shortcut => shortcut.dataset.mediaGroup === choice.dataset.media) ?? groups[0];
     for (const shortcut of groups) {
       shortcut.setAttribute("aria-pressed", String(shortcut === group));
     }
     status.textContent = choice.dataset.status ?? choice.getAttribute("aria-label");
-    zoom.hidden = !panel.querySelector("img") || typeof dialog.showModal !== "function";
+    zoom.hidden = !image || typeof dialog.showModal !== "function";
     activeChoice = choice;
     activePanel = panel;
   }
