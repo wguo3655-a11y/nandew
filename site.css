@@ -1,6 +1,6 @@
 @font-face {
   font-family: Nandew Serif;
-  src: url(assets/nandew-serif.woff2?v=2) format("woff2");
+  src: url(assets/nandew-serif.woff2?v=3) format("woff2");
   font-weight: 600;
   font-display: swap;
 }
@@ -141,25 +141,33 @@ img { display: block; max-width: 100%; height: auto; }
   margin-bottom: clamp(23px, 3.5vw, 43px);
 }
 .product-browser-series { scroll-margin-top: 22px; max-width: 450px; }
-.product-browser-series + .product-browser-series { margin-top: 26px; }
-.product-browser-series h2,
-.product-browser-series h3 {
+.product-browser-series + .product-browser-series { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.product-browser-series > :is(h2, h3) {
+  color: #684f3b;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.1vw, 2rem);
+  margin-bottom: 12px;
+}
+.product-browser-series + .product-browser-series > :is(h2, h3) { color: #35584a; margin-bottom: 4px; }
+.product-browser-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px clamp(12px, 2.3vw, 33px);
+}
+.product-browser-group > :is(h3, h4) {
   color: var(--muted);
-  font-size: .92rem;
-  margin-bottom: 7px;
+  font-size: .875rem;
+  margin: 0 0 2px;
 }
 .product-browser-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 14px;
   padding: 0;
   margin: 0;
 }
 .product-browser-list a {
   display: flex;
   align-items: center;
-  min-height: 47px;
+  min-height: 43px;
   padding-block: 4px;
   width: fit-content;
   font-size: clamp(1.09rem, 1.7vw, 1.52rem);
@@ -436,7 +444,7 @@ img { display: block; max-width: 100%; height: auto; }
   .product-browser { grid-template-columns: 1fr; gap: 10px; padding: 14px var(--gutter) 28px; }
   .product-browser-copy { padding: 10px 0 13px; }
   .product-browser h1 { margin-bottom: 24px; }
-  .product-browser-series + .product-browser-series { margin-top: 17px; }
+  .product-browser-series + .product-browser-series { margin-top: 16px; padding-top: 14px; }
   .product-browser-list a { min-height: 44px; }
   .product-preview { height: clamp(330px, 90vw, 520px); }
   .product-overview { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
