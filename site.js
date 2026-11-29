@@ -52,14 +52,11 @@ if (gallery) {
     if (activePanel !== panel) activePanel.querySelector("video")?.pause();
     for (const item of panels) item.hidden = item !== panel;
     for (const item of choices) item.setAttribute("aria-pressed", String(item === choice));
-    const media = choice.dataset.media;
-    const group = media === "parts" || media === "video" ? media : "front";
+    const group = groups.find(shortcut => shortcut.dataset.mediaGroup === choice.dataset.media) ?? groups[0];
     for (const shortcut of groups) {
-      shortcut.setAttribute("aria-pressed", String(shortcut.dataset.mediaGroup === group));
+      shortcut.setAttribute("aria-pressed", String(shortcut === group));
     }
-    status.textContent = media === "video"
-      ? "环绕与拆解"
-      : choice.getAttribute("aria-label");
+    status.textContent = choice.dataset.status ?? choice.getAttribute("aria-label");
     zoom.hidden = !panel.querySelector("img") || typeof dialog.showModal !== "function";
     activeChoice = choice;
     activePanel = panel;
