@@ -29,6 +29,87 @@ if (menuToggle && mainNav) {
   mobileLayout.addEventListener("change", () => setMenuOpen(false));
 }
 
+const productToggle = document.querySelector("[data-products-toggle]");
+const productMenu = document.querySelector("#product-menu");
+
+if (productToggle && productMenu) {
+  productToggle.setAttribute("aria-controls", productMenu.id);
+  productToggle.setAttribute("aria-expanded", "false");
+  productMenu.tabIndex = -1;
+  const header = productToggle.closest(".site-header");
+
+  function setProductsOpen(open) {
+    productToggle.setAttribute("aria-expanded", String(open));
+    productMenu.hidden = !open;
+  }
+
+  productToggle.addEventListener("click", (event) => {
+    if (mobileLayout.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setProductsOpen(productMenu.hidden);
+    if (!productMenu.hidden) productMenu.focus({ preventScroll: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (!productMenu.hidden && !productMenu.contains(event.target) && !productToggle.contains(event.target)) {
+      setProductsOpen(false);
+    }
+  });
+  header.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setProductsOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || productMenu.hidden) return;
+    setProductsOpen(false);
+    productToggle.focus();
+  });
+  mobileLayout.addEventListener("change", () => setProductsOpen(false));
+}
+
+for (const browser of document.querySelectorAll("[data-product-browser]")) {
+  const preview = browser.querySelector("[data-product-preview]");
+  const image = preview.querySelector("img");
+  const frame = image.parentElement;
+  const title = preview.querySelector(".product-preview-title");
+  const caption = preview.querySelector(".product-preview-caption");
+  let requested = null;
+
+  async function showProduct(product) {
+    if (!product || product === requested) return;
+    requested = product;
+    const source = product.dataset.image;
+    if (image.getAttribute("src") !== source) {
+      const preload = new Image();
+      preload.src = source;
+      try {
+        await preload.decode();
+      } catch {
+        if (requested === product) requested = null;
+        return;
+      }
+    }
+    if (requested !== product) return;
+    frame.dataset.scene = product.dataset.scene;
+    image.src = source;
+    title.textContent = product.textContent.trim();
+    caption.textContent = product.dataset.caption;
+    preview.href = product.href;
+  }
+
+  browser.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "mouse") showProduct(event.target.closest("[data-product]"));
+  });
+  browser.addEventListener("focusin", (event) => showProduct(event.target.closest("[data-product]")));
+
+  if (browser.closest(".product-catalog")) {
+    function showSeries() {
+      if (location.hash === "#innovation") showProduct(browser.querySelector("#innovation [data-product]"));
+      if (location.hash === "#traditional") showProduct(browser.querySelector('[href="ceramic-teapot.html"][data-product]'));
+    }
+    window.addEventListener("hashchange", showSeries);
+    showSeries();
+  }
+}
+
 const gallery = document.querySelector("[data-product-gallery]");
 
 if (gallery) {

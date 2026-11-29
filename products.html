@@ -7,8 +7,8 @@
   <meta name="description" content="浏览南风润物传统系列的八款陶瓷器物，以及创新系列的陶瓷加湿器。">
   <title>产品｜南风润物 NANDEW</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="site.css?v=8">
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="site.css?v=9">
+  <script src="site.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
@@ -18,114 +18,85 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-icon" aria-hidden="true"></span>菜单</button>
       <nav id="main-nav" class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="products.html" aria-current="page">产品</a>
+        <a href="products.html" data-products-toggle aria-current="page">产品</a>
         <a href="ip.html">品牌 IP</a>
         <a href="craft.html">石湾陶艺</a>
         <a href="about.html">关于我们</a>
         <a href="contact.html" class="nav-contact">合作联系</a>
       </nav>
     </div>
+    <nav class="product-menu" id="product-menu" aria-label="产品导览" hidden>
+    <div class="product-browser" data-product-browser>
+      <div class="product-browser-copy">
+        <section class="product-browser-series">
+          <h3>传统系列</h3>
+          <ul class="product-browser-list">
+              <li><a href="runshi-plate.html" data-product data-image="assets/traditional/runshi-plate/design.webp" data-scene="board" data-caption="青釉浅口餐盘">润食盘</a></li>
+              <li><a href="ceramic-bowl.html" data-product data-image="assets/traditional/ceramic-bowl/design.webp" data-scene="board" data-caption="青釉敞口餐碗">陶瓷碗</a></li>
+              <li><a href="tingfeng-cup.html" data-product data-image="assets/traditional/tingfeng-cup/design.webp" data-scene="board" data-caption="无把陶瓷茶杯">听风杯</a></li>
+              <li><a href="ceramic-teapot.html" data-product data-image="assets/traditional/ceramic-teapot/design.webp" data-scene="board" data-caption="浅青釉与暖白陶色">陶瓷茶壶</a></li>
+              <li><a href="runsheng-vase.html" data-product data-image="assets/traditional/runsheng-vase/design.webp" data-scene="upper" data-caption="六瓣花口与旋纹">润生花器</a></li>
+              <li><a href="hedgehog-rest.html" data-product data-image="assets/traditional/hedgehog-rest/design.webp" data-scene="upper" data-caption="刺猬造型筷架">陶刺筷架</a></li>
+              <li><a href="hedgehog-tea-pet.html" data-product data-image="assets/traditional/hedgehog-tea-pet/design.webp" data-scene="board" data-caption="青灰釉刺猬摆件">陶刺茶宠</a></li>
+              <li><a href="kiln-glaze-hedgehog.html" data-product data-image="assets/traditional/kiln-glaze-hedgehog/design.webp" data-scene="upper" data-caption="蓝紫窑变釉">窑变陶刺</a></li>
+          </ul>
+        </section>
+        <section class="product-browser-series">
+          <h3>创新系列</h3>
+          <ul class="product-browser-list">
+              <li><a href="humidifier.html" data-product data-image="assets/humidifier-scene.webp" data-scene="portrait" data-caption="取意于石湾陶艺的双釉陶壳">陶瓷加湿器</a></li>
+          </ul>
+        </section>
+        <a class="product-browser-all" href="products.html">浏览全部产品 <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="product-preview" href="ceramic-teapot.html" data-product-preview>
+        <div class="product-preview-image" data-scene="board">
+          <img src="assets/traditional/ceramic-teapot/design.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="product-preview-copy">
+          <span class="product-preview-title">陶瓷茶壶</span>
+          <span class="product-preview-caption">浅青釉与暖白陶色</span>
+          <span class="product-preview-link">查看详情 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    </nav>
   </header>
-  <main class="wrap interior catalog" id="main">
-    <header class="page-heading">
-      <h1>产品</h1>
-      <nav class="catalog-series-nav" aria-label="产品系列">
-        <a href="#traditional">传统系列</a>
-        <a href="#innovation">创新系列</a>
-      </nav>
-    </header>
-    <section class="catalog-series" id="traditional" aria-labelledby="traditional-heading">
-      <h2 id="traditional-heading">传统系列</h2>
-      <div class="catalog-grid catalog-grid--traditional">
-        <article class="catalog-card">
-          <a href="runshi-plate.html">
-            <div class="catalog-media"><img src="assets/traditional/runshi-plate/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>润食盘</h3>
-              <p>浅口餐盘</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="ceramic-bowl.html">
-            <div class="catalog-media"><img src="assets/traditional/ceramic-bowl/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>陶瓷碗</h3>
-              <p>敞口餐碗</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="tingfeng-cup.html">
-            <div class="catalog-media"><img src="assets/traditional/tingfeng-cup/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>听风杯</h3>
-              <p>无把茶杯</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="ceramic-teapot.html">
-            <div class="catalog-media"><img src="assets/traditional/ceramic-teapot/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>陶瓷茶壶</h3>
-              <p>可分离壶盖</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="runsheng-vase.html">
-            <div class="catalog-media"><img src="assets/traditional/runsheng-vase/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>润生花器</h3>
-              <p>六瓣花口花器</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="hedgehog-rest.html">
-            <div class="catalog-media"><img src="assets/traditional/hedgehog-rest/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>陶刺筷架</h3>
-              <p>刺猬造型筷架</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="hedgehog-tea-pet.html">
-            <div class="catalog-media"><img src="assets/traditional/hedgehog-tea-pet/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>陶刺茶宠</h3>
-              <p>青釉刺猬茶宠</p>
-            </div>
-          </a>
-        </article>
-        <article class="catalog-card">
-          <a href="kiln-glaze-hedgehog.html">
-            <div class="catalog-media"><img src="assets/traditional/kiln-glaze-hedgehog/front.webp" alt="" width="768" height="768" loading="lazy"></div>
-            <div class="catalog-copy">
-              <h3>窑变陶刺</h3>
-              <p>蓝紫窑变釉摆件</p>
-            </div>
-          </a>
-        </article>
+  <main class="product-catalog" id="main">
+    <div class="product-browser" data-product-browser>
+      <div class="product-browser-copy">
+        <h1>产品</h1>
+        <section class="product-browser-series" id="traditional">
+          <h2>传统系列</h2>
+          <ul class="product-browser-list">
+              <li><a href="runshi-plate.html" data-product data-image="assets/traditional/runshi-plate/design.webp" data-scene="board" data-caption="青釉浅口餐盘">润食盘</a></li>
+              <li><a href="ceramic-bowl.html" data-product data-image="assets/traditional/ceramic-bowl/design.webp" data-scene="board" data-caption="青釉敞口餐碗">陶瓷碗</a></li>
+              <li><a href="tingfeng-cup.html" data-product data-image="assets/traditional/tingfeng-cup/design.webp" data-scene="board" data-caption="无把陶瓷茶杯">听风杯</a></li>
+              <li><a href="ceramic-teapot.html" data-product data-image="assets/traditional/ceramic-teapot/design.webp" data-scene="board" data-caption="浅青釉与暖白陶色">陶瓷茶壶</a></li>
+              <li><a href="runsheng-vase.html" data-product data-image="assets/traditional/runsheng-vase/design.webp" data-scene="upper" data-caption="六瓣花口与旋纹">润生花器</a></li>
+              <li><a href="hedgehog-rest.html" data-product data-image="assets/traditional/hedgehog-rest/design.webp" data-scene="upper" data-caption="刺猬造型筷架">陶刺筷架</a></li>
+              <li><a href="hedgehog-tea-pet.html" data-product data-image="assets/traditional/hedgehog-tea-pet/design.webp" data-scene="board" data-caption="青灰釉刺猬摆件">陶刺茶宠</a></li>
+              <li><a href="kiln-glaze-hedgehog.html" data-product data-image="assets/traditional/kiln-glaze-hedgehog/design.webp" data-scene="upper" data-caption="蓝紫窑变釉">窑变陶刺</a></li>
+          </ul>
+        </section>
+        <section class="product-browser-series" id="innovation">
+          <h2>创新系列</h2>
+          <ul class="product-browser-list">
+              <li><a href="humidifier.html" data-product data-image="assets/humidifier-scene.webp" data-scene="portrait" data-caption="取意于石湾陶艺的双釉陶壳">陶瓷加湿器</a></li>
+          </ul>
+        </section>
       </div>
-    </section>
-    <section class="catalog-series" id="innovation" aria-labelledby="innovation-heading">
-      <h2 id="innovation-heading">创新系列</h2>
-      <div class="catalog-grid">
-        <article class="catalog-card">
-          <a href="humidifier.html">
-            <div class="catalog-media"><img src="assets/humidifier-studio-front.webp" alt="南风润物陶瓷加湿器，暖白陶瓷外罩与浅青釉面相接" width="1056" height="1056" fetchpriority="high"></div>
-            <div class="catalog-copy">
-              <h3 class="catalog-feature-title">陶瓷加湿器</h3>
-              <p>浅青釉覆在暖白陶壳上，顶部点缀陶橙色出雾口。陶瓷外罩可以整体取下，便于给水箱加水。</p>
-              <span class="catalog-link">查看产品详情<span class="link-arrow" aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
+      <a class="product-preview" href="ceramic-teapot.html" data-product-preview>
+        <div class="product-preview-image" data-scene="board">
+          <img src="assets/traditional/ceramic-teapot/design.webp" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <div class="product-preview-copy">
+          <span class="product-preview-title">陶瓷茶壶</span>
+          <span class="product-preview-caption">浅青釉与暖白陶色</span>
+          <span class="product-preview-link">查看详情 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
