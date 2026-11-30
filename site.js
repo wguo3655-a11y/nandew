@@ -156,21 +156,36 @@ if (gallery) {
   const demo = gallery.querySelector("[data-play-demo]");
   const video = gallery.querySelector("video");
   const stage = gallery.querySelector(".media-stage");
+  const finishOptions = gallery.querySelector("[data-finish-options]");
+  const finishes = [...gallery.querySelectorAll("[data-finish]")];
+  let activeFinish = finishes.find(button => button.getAttribute("aria-pressed") === "true");
   let activeChoice = choices[0];
   let activePanel = panels[0];
+
+  function updateFinishImage(image, media) {
+    const folder = activeFinish.dataset.finish;
+    const directory = folder ? `${gallery.dataset.finishAssets}/${folder}` : gallery.dataset.finishAssets;
+    const source = `${directory}/${media}.webp`;
+    image.dataset.baseAlt ??= image.alt;
+    image.alt = `${activeFinish.textContent.trim()} · ${image.dataset.baseAlt}`;
+    if (image.getAttribute("src") !== source) image.src = source;
+  }
 
   function showMedia(choice) {
     const panel = gallery.querySelector("#" + choice.getAttribute("aria-controls"));
     const image = panel.querySelector("img");
     if (activePanel !== panel) activePanel.querySelector("video")?.pause();
     for (const item of panels) item.hidden = item !== panel;
+    if (image && activeFinish) updateFinishImage(image, choice.dataset.media);
     if (image?.loading === "lazy") image.loading = "eager";
     for (const item of choices) item.setAttribute("aria-pressed", String(item === choice));
     const group = groups.find(shortcut => shortcut.dataset.mediaGroup === choice.dataset.media) ?? groups[0];
     for (const shortcut of groups) {
       shortcut.setAttribute("aria-pressed", String(shortcut === group));
     }
-    status.textContent = choice.dataset.status ?? choice.getAttribute("aria-label");
+    status.textContent = panel.querySelector("video") && activeFinish?.dataset.finish
+      ? "石湾青演示"
+      : choice.dataset.status ?? choice.getAttribute("aria-label");
     zoom.hidden = !image || typeof dialog.showModal !== "function";
     activeChoice = choice;
     activePanel = panel;
@@ -180,6 +195,16 @@ if (gallery) {
     const choice = choices.find(item => item.dataset.media === key);
     if (choice) showMedia(choice);
   }
+
+  for (const finish of finishes) {
+    finish.addEventListener("click", () => {
+      if (finish === activeFinish) return;
+      activeFinish = finish;
+      for (const button of finishes) button.setAttribute("aria-pressed", String(button === finish));
+      showMedia(activePanel.querySelector("video") ? choices[0] : activeChoice);
+    });
+  }
+  if (finishOptions) finishOptions.hidden = false;
 
   for (const choice of choices) {
     choice.addEventListener("click", () => showMedia(choice));
@@ -228,7 +253,7 @@ if (gallery) {
   zoom.addEventListener("click", () => {
     const image = activePanel.querySelector("img");
     if (!image) return;
-    enlargedImage.src = image.currentSrc || image.src;
+    enlargedImage.src = image.complete ? image.currentSrc || image.src : image.src;
     enlargedImage.alt = image.alt;
     dialog.showModal();
   });
