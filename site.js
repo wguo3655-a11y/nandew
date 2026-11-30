@@ -158,14 +158,15 @@ if (gallery) {
   const stage = gallery.querySelector(".media-stage");
   const finishOptions = gallery.querySelector("[data-finish-options]");
   const finishes = [...gallery.querySelectorAll("[data-finish]")];
-  let activeFinish = finishes.find(button => button.getAttribute("aria-pressed") === "true");
+  const originalFinish = finishes.find(button => button.getAttribute("aria-pressed") === "true");
+  let activeFinish = originalFinish;
   let activeChoice = choices[0];
   let activePanel = panels[0];
 
   function updateFinishImage(image, media) {
     const folder = activeFinish.dataset.finish;
-    const directory = folder ? `${gallery.dataset.finishAssets}/${folder}` : gallery.dataset.finishAssets;
-    const source = `${directory}/${media}.webp`;
+    image.dataset.baseSrc ??= image.getAttribute("src");
+    const source = folder ? `${gallery.dataset.finishAssets}/${folder}/${media}.webp` : image.dataset.baseSrc;
     image.dataset.baseAlt ??= image.alt;
     image.alt = `${activeFinish.textContent.trim()} · ${image.dataset.baseAlt}`;
     if (image.getAttribute("src") !== source) image.src = source;
@@ -183,8 +184,8 @@ if (gallery) {
     for (const shortcut of groups) {
       shortcut.setAttribute("aria-pressed", String(shortcut === group));
     }
-    status.textContent = panel.querySelector("video") && activeFinish?.dataset.finish
-      ? "石湾青演示"
+    status.textContent = !image && activeFinish !== originalFinish
+      ? `${originalFinish.textContent.trim()}演示`
       : choice.dataset.status ?? choice.getAttribute("aria-label");
     zoom.hidden = !image || typeof dialog.showModal !== "function";
     activeChoice = choice;
