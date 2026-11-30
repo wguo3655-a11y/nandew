@@ -37,18 +37,38 @@ if (productToggle && productMenu) {
   productToggle.setAttribute("aria-expanded", "false");
   productMenu.tabIndex = -1;
   const header = productToggle.closest(".site-header");
+  const productClose = productMenu.querySelector(".product-menu-close");
+  const behindMenu = [...document.querySelectorAll("#main, .site-footer, .skip-link")].filter(element => !element.inert);
+
+  function positionProductsMenu() {
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    productMenu.style.setProperty("--product-menu-top", `${top}px`);
+  }
 
   function setProductsOpen(open) {
+    if (open === !productMenu.hidden) return;
     productToggle.setAttribute("aria-expanded", String(open));
     productMenu.hidden = !open;
+    document.documentElement.classList.toggle("has-product-menu", open);
+    for (const element of behindMenu) element.inert = open;
+    if (open) {
+      positionProductsMenu();
+      productMenu.scrollTop = 0;
+      productMenu.focus({ preventScroll: true });
+    }
+  }
+
+  function closeProductsAndRestoreFocus() {
+    setProductsOpen(false);
+    productToggle.focus({ preventScroll: true });
   }
 
   productToggle.addEventListener("click", (event) => {
     if (mobileLayout.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setProductsOpen(productMenu.hidden);
-    if (!productMenu.hidden) productMenu.focus({ preventScroll: true });
   });
+  productClose.addEventListener("click", closeProductsAndRestoreFocus);
   document.addEventListener("click", (event) => {
     if (!productMenu.hidden && !productMenu.contains(event.target) && !productToggle.contains(event.target)) {
       setProductsOpen(false);
@@ -59,10 +79,15 @@ if (productToggle && productMenu) {
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || productMenu.hidden) return;
-    setProductsOpen(false);
-    productToggle.focus();
+    closeProductsAndRestoreFocus();
   });
   mobileLayout.addEventListener("change", () => setProductsOpen(false));
+  window.addEventListener("resize", () => {
+    if (!productMenu.hidden) positionProductsMenu();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setProductsOpen(false);
+  });
 }
 
 for (const browser of document.querySelectorAll("[data-product-browser]")) {
@@ -71,7 +96,9 @@ for (const browser of document.querySelectorAll("[data-product-browser]")) {
   const frame = image.parentElement;
   const title = preview.querySelector(".product-preview-title");
   const caption = preview.querySelector(".product-preview-caption");
-  let requested = null;
+  let shown = [...browser.querySelectorAll("[data-product]")].find(product => product.href === preview.href);
+  shown?.classList.add("is-previewing");
+  let requested = shown;
 
   async function showProduct(product) {
     if (!product || product === requested) return;
@@ -88,6 +115,9 @@ for (const browser of document.querySelectorAll("[data-product-browser]")) {
       }
     }
     if (requested !== product) return;
+    shown?.classList.remove("is-previewing");
+    product.classList.add("is-previewing");
+    shown = product;
     frame.dataset.scene = product.dataset.scene;
     image.src = source;
     title.textContent = product.textContent.trim();
@@ -125,6 +155,7 @@ if (gallery) {
   const enlargedImage = dialog.querySelector("img");
   const demo = gallery.querySelector("[data-play-demo]");
   const video = gallery.querySelector("video");
+  const stage = gallery.querySelector(".media-stage");
   let activeChoice = choices[0];
   let activePanel = panels[0];
 
@@ -162,6 +193,23 @@ if (gallery) {
     const index = choices.indexOf(choice);
     return choices[(index + offset + choices.length) % choices.length];
   }
+
+  let swipe = null;
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+    swipe = event.isPrimary && event.target.closest(".media-panel img")
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (swipe?.id !== event.pointerId) return;
+    const x = event.clientX - swipe.x;
+    const y = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(x) < 48 || Math.abs(x) < Math.abs(y) * 1.35) return;
+    showMedia(adjacentChoice(activeChoice, x < 0 ? 1 : -1));
+  });
+  stage.addEventListener("pointercancel", () => { swipe = null; });
 
   for (const arrow of arrows.querySelectorAll("[data-media-step]")) {
     arrow.addEventListener("click", () => showMedia(adjacentChoice(activeChoice, Number(arrow.dataset.mediaStep))));
