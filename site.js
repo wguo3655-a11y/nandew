@@ -90,6 +90,28 @@ if (productToggle && productMenu) {
   });
 }
 
+const seriesLists = [...document.querySelectorAll(".catalog-series-list")];
+
+if (seriesLists.length) {
+  function layoutSeries() {
+    for (const list of seriesLists) {
+      list.open = !mobileLayout.matches || location.hash === "#" + list.parentElement.id;
+    }
+  }
+
+  function openSeries(hash) {
+    const list = seriesLists.find(item => "#" + item.parentElement.id === hash);
+    if (list) list.open = true;
+  }
+
+  layoutSeries();
+  mobileLayout.addEventListener("change", layoutSeries);
+  window.addEventListener("hashchange", () => openSeries(location.hash));
+  for (const link of document.querySelectorAll(".catalog-series-nav a")) {
+    link.addEventListener("click", () => openSeries(link.hash));
+  }
+}
+
 for (const browser of document.querySelectorAll("[data-product-browser]")) {
   const preview = browser.querySelector("[data-product-preview]");
   const image = preview.querySelector("img");
